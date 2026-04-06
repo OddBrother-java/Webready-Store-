@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | ProSite</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">ProSite</a>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="pricing.html" class="active">Pricing</a>
+            <a href="about.html">About</a>
+            <a href="seo.html">SEO Guide</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header animate-fade-in">
+            <h1>Simple, Transparent Pricing</h1>
+            <p class="tagline">Choose the plan that fits your needs</p>
+        </div>
+
+        <div class="pricing-toggle">
+            <span class="active" id="monthly-label">Monthly</span>
+            <div class="toggle-switch" id="pricing-toggle"></div>
+            <span id="yearly-label">Yearly <small style="color:#667eea">Save 20%</small></span>
+        </div>
+
+        <div class="pricing-grid animate-slide-up">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price" data-monthly="99" data-yearly="79">$99<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>5 Pages</li>
+                    <li>Mobile Responsive</li>
+                    <li>Contact Form</li>
+                    <li>Basic SEO</li>
+                </ul>
+                <a href="contact.html" class="btn btn-secondary">Get Started</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="badge">Popular</div>
+                <h3>Professional</h3>
+                <div class="price" data-monthly="199" data-yearly="159">$199<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>Unlimited Pages</li>
+                    <li>Custom Design</li>
+                    <li>Analytics Dashboard</li>
+                    <li>Priority Support</li>
+                    <li>Social Integration</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="price" data-monthly="499" data-yearly="399">$499<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>Everything in Pro</li>
+                    <li>Dedicated Manager</li>
+                    <li>Custom Domain</li>
+                    <li>Advanced Security</li>
+                    <li>API Access</li>
+                </ul>
+                <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="quote-calculator animate-fade-in">
+            <h2>Get an Instant Quote</h2>
+            <div class="calc-group">
+                <label>Number of Pages</label>
+                <select class="calc-select" id="calc-pages">
+                    <option value="1">1-5 Pages</option>
+                    <option value="2">6-10 Pages</option>
+                    <option value="3">11-20 Pages</option>
+                    <option value="4">20+ Pages</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label>Design Style</label>
+                <select class="calc-select" id="calc-design">
+                    <option value="1">Template Based</option>
+                    <option value="2">Custom Design</option>
+                    <option value="3">Premium Custom + Animations</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label>Additional Features</label>
+                <select class="calc-select" id="calc-features">
+                    <option value="0">None</option>
+                    <option value="1">E-Commerce</option>
+                    <option value="2">Blog + CMS</option>
+                    <option value="3">E-Commerce + Blog + SEO</option>
+                </select>
+            </div>
+            <div class="calc-total">
+                <h3 id="calc-price">$999</h3>
+                <p>Estimated project cost</p>
+                <a href="contact.html" class="btn btn-primary" style="margin-top:1rem">Get Exact Quote</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ProSite</h3>
+                <p>Premium website solutions for growing businesses.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="about.html">About</a>
+                <a href="seo.html">SEO Guide</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com/Webready" target="_blank" rel="noopener noreferrer" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+                    </a>
+                    <a href="https://tiktok.com/@Webready" target="_blank" rel="noopener noreferrer" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ProSite. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        const toggle = document.getElementById('pricing-toggle');
+        const monthlyLabel = document.getElementById('monthly-label');
+        const yearlyLabel = document.getElementById('yearly-label');
+        let isYearly = false;
+        toggle.addEventListener('click', () => {
+            isYearly = !isYearly;
+            toggle.classList.toggle('active', isYearly);
+            monthlyLabel.classList.toggle('active', !isYearly);
+            yearlyLabel.classList.toggle('active', isYearly);
+            document.querySelectorAll('.price').forEach(el => {
+                const price = isYearly ? el.dataset.yearly : el.dataset.monthly;
+                el.innerHTML = `$${price}<span>/mo</span>`;
+            });
+        });
+
+        function updateCalc() {
+            const pages = parseInt(document.getElementById('calc-pages').value);
+            const design = parseInt(document.getElementById('calc-design').value);
+            const features = parseInt(document.getElementById('calc-features').value);
+            const base = 500;
+            const total = base + (pages * 200) + (design * 300) + (features * 400);
+            document.getElementById('calc-price').textContent = `$${total.toLocaleString()}`;
+        }
+        document.querySelectorAll('.calc-select').forEach(s => s.addEventListener('change', updateCalc));
+        updateCalc();
+    </script>
+</body>
+</html>
