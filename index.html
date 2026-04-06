@@ -288,37 +288,47 @@
     </div>
 
     <script>
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+            }
 
-        const backToTop = document.querySelector('.back-to-top');
-        window.addEventListener('scroll', () => {
-            backToTop.classList.toggle('visible', window.scrollY > 300);
-        });
-        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            const backToTop = document.querySelector('.back-to-top');
+            if (backToTop) {
+                window.addEventListener('scroll', () => {
+                    backToTop.classList.toggle('visible', window.scrollY > 300);
+                });
+                backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            }
 
-        document.querySelectorAll('.faq-question').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const item = btn.parentElement;
-                const isActive = item.classList.contains('active');
-                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-                if (!isActive) item.classList.add('active');
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.parentElement;
+                    const isActive = item.classList.contains('active');
+                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
             });
-        });
 
-        const chatBtn = document.getElementById('chat-btn');
-        const chatPopup = document.getElementById('chat-popup');
-        const chatInput = document.getElementById('chat-input');
-        const chatSend = document.getElementById('chat-send');
-        const chatMessages = document.getElementById('chat-messages');
-        chatBtn.addEventListener('click', () => {
-            chatPopup.classList.toggle('active');
-            if (chatPopup.classList.contains('active')) chatInput.focus();
-        });
+            const chatBtn = document.getElementById('chat-btn');
+            const chatPopup = document.getElementById('chat-popup');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+            const chatMessages = document.getElementById('chat-messages');
+
+            if (chatBtn && chatPopup) {
+                chatBtn.addEventListener('click', () => {
+                    chatPopup.classList.toggle('active');
+                    if (chatPopup.classList.contains('active') && chatInput) {
+                        chatInput.focus();
+                    }
+                });
+            }
 
         class ChatBotAPI {
             constructor() {
@@ -831,22 +841,31 @@ Is there anything else you'd like to know?", intent.quickReplies || []);
         }
 
         const bot = new ChatBotAPI();
-        chatSend.addEventListener('click', () => bot.handleUserInput(chatInput.value.trim()));
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') bot.handleUserInput(chatInput.value.trim());
-        });
+        if (chatSend && chatInput) {
+            chatSend.addEventListener('click', () => bot.handleUserInput(chatInput.value.trim()));
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') bot.handleUserInput(chatInput.value.trim());
+            });
+        }
 
         const cookieBanner = document.getElementById('cookie-banner');
-        if (!localStorage.getItem('cookieAccepted')) {
+        if (cookieBanner && !localStorage.getItem('cookieAccepted')) {
             setTimeout(() => cookieBanner.classList.add('visible'), 2000);
         }
-        document.getElementById('accept-cookies').addEventListener('click', () => {
-            localStorage.setItem('cookieAccepted', 'true');
-            cookieBanner.classList.remove('visible');
-        });
-        document.getElementById('decline-cookies').addEventListener('click', () => {
-            localStorage.setItem('cookieAccepted', 'true');
-            cookieBanner.classList.remove('visible');
+        const acceptCookies = document.getElementById('accept-cookies');
+        const declineCookies = document.getElementById('decline-cookies');
+        if (acceptCookies && cookieBanner) {
+            acceptCookies.addEventListener('click', () => {
+                localStorage.setItem('cookieAccepted', 'true');
+                cookieBanner.classList.remove('visible');
+            });
+        }
+        if (declineCookies && cookieBanner) {
+            declineCookies.addEventListener('click', () => {
+                localStorage.setItem('cookieAccepted', 'true');
+                cookieBanner.classList.remove('visible');
+            });
+        }
         });
     </script>
 </body>
